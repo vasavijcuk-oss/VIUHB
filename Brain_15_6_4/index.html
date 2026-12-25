@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crypto AI Brain — Futures V15.6.4</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="mark"><span></span><span></span><span></span><span></span></div><div><strong>CRYPTO<span> AI</span></strong><small>BRAIN / FUTURES V15.6.4</small></div></div>
+ <div class="nav-label">РОБОЧИЙ ПРОСТІР</div>
+ <nav><button class="nav active" data-tab="multi"><span>◈</span> Досвід AI</button><button class="nav" data-tab="individual"><span>◉</span> Індивідуальний AI</button><button class="nav" data-tab="league"><span>◎</span> Розвиток AI</button><button class="nav" data-tab="trade" id="tradeNav12"><span>▶</span> ТОРГУВАТИ</button><button class="nav" data-tab="paper"><span>◫</span> Віртуальні гроші</button><button class="nav" data-tab="overview"><span>◫</span> Огляд</button><button class="nav" data-tab="signals"><span>↗</span> Сигнали</button><button class="nav" data-tab="binance" id="apiNav12"><span>◇</span> Підключення Binance</button><button class="nav" data-tab="chat"><span>◌</span> Чат з AI</button><button class="nav" data-tab="settings"><span>⚙</span> Налаштування</button></nav>
+ <div class="sidebar-bottom"><div class="live"><i></i><div><b>Локальне середовище</b><small id="nodeName">Підключення…</small></div></div><div class="safety" id="safety11">Перевірка стану Binance…</div><small>Research build 0.15.6.4</small></div>
+</aside>
+<main>
+<header><div class="path">Лабораторія <span>/</span> <b id="crumb">Досвід AI</b></div><div class="header-right"><button class="btn outline compact" id="gear14" aria-label="Відкрити налаштування" title="Налаштування">⚙</button><span class="pill" id="status"><i></i> Завантаження</span><button class="btn outline compact" id="autoToggle">Автонавчання</button></div></header>
+<div id="banner11" class="line3" hidden><b id="mode11"></b><button id="kill11" class="btn outline">Вимкнути автоторгівлю</button></div>
+<div id="urgent152" role="alert" hidden></div>
+<div id="toast" role="status" hidden></div>
+<aside id="topPopup" aria-label="Нові сигнали ТОП" hidden>
+ <div class="line3"><strong id="popupTitle"></strong><button type="button" id="dismissTop" aria-label="Закрити сповіщення">×</button></div>
+ <div id="popupRows" role="status" aria-live="polite" aria-atomic="true"></div>
+ <button type="button" class="btn outline compact" id="showTop">Переглянути ТОП →</button>
+</aside>
+<section class="view active" id="multi">
+ <div class="heading"><div><div class="kicker">BRAIN PLUS / 0.15.6.4</div><h1>Досвід AI<span>.</span></h1><p>Загальні й індивідуальні моделі · безстрокові ф’ючерси USDT</p></div>
+ <label>Ліміт пар <select id="limit3"><option>10</option><option>50</option><option selected>100</option></select></label></div>
+ <article class="panel"><div class="line3"><strong id="stage3">Підключення…</strong><span id="amount3"></span></div>
+ <div class="line3 times14"><span>Цикл навчання · <b id="timer14">00:00:00</b></span><span id="last14"></span></div>
+<progress id="progress3"  value="0" max="1"></progress><div id="error3" role="status"></div>
+ <small>Перший запуск потребує часу. Наступні цикли дозавантажують пропущені свічки. Ліміт зміниться з наступного циклу.</small></article>
+<div class="metrics"><article><span>За годину</span><strong id="hour">—</strong><small>Нові прогнози</small></article><article><span>За добу</span><strong id="day">—</strong><small>Нові прогнози</small></article><article><span>Усього прогнозів</span><strong id="total">—</strong><small>Усі пари й інтервали</small></article><article><span>Перевірено</span><strong id="done">—</strong><small>За закритими свічками</small></article></div>
+ <div id="cards3"></div>
+ <article class="panel"><div class="line3"><h2>Прогнози наживо</h2><select id="filter3"><option value="">Усі інтервали</option><option value="1">1 хв</option><option value="3">3 хв</option><option value="5">5 хв</option></select></div>
+ <p>Останні 500 записів. Перевірка росту порівнює закриття з попереднім. Точність LONG і SHORT обчислюється окремо. WAIT означає пропуск входу. Віртуальні угоди показано у вкладці «Віртуальні гроші».</p><div class="scroll3" id="calls3"></div></article>
+ <article class="panel"><h2>Журнал навчання</h2><p>Базова модель зберігає кращі ваги за валідацією. Для порівняння моделей на нових прогнозах відкрий «Розвиток AI». Тест порівнює модель із найчастішим напрямком у навчальній вибірці.</p><div class="scroll3" id="runs3"></div></article>
+ <article class="panel"><h2>Де найбільше помилок</h2><p>Перевірені прогнози за весь час. Частіші прогнози дають більше шансів на помилку.</p><div class="scroll3" id="mistakes3"></div></article>
+<div class="grid dashboard"><article class="panel"><h2>Запитання від AI</h2><p>Відповіді зберігаються як нотатки й не змінюють ваги моделі.</p><div class="form" id="aiQuestions"></div></article><article class="panel"><h2>Збережені відповіді</h2><div id="answerList"></div></article></div>
+</section>
+<section class="view" id="individual">
+<div class="heading"><div><div class="kicker">FUTURES / ПАМ’ЯТЬ МОНЕТ</div><h1>Індивідуальний AI<span>.</span></h1><p>Окрема нейромережа для кожної пари й інтервалу. Порівняння лише на нових перевірених прогнозах V12.</p></div></div>
+<div class="bar72 controls8">
+<input type="search" id="find8" aria-label="Знайти монету" placeholder="Тікер, наприклад BTC">
+<select id="interval8" aria-label="Інтервал"><option value="1">1 хв</option><option value="3">3 хв</option><option value="5">5 хв</option></select>
+<select id="scope8" aria-label="Список пар"><option value="active">Поточні пари</option><option value="all">Уся пам’ять</option></select>
+<select id="sort8" aria-label="Порядок пар"><option value="symbol">За тікером</option><option value="n">За досвідом</option><option value="share">За вагою моделі</option><option value="gain">За зменшенням помилки</option></select></div>
+<p id="info8" role="status">Завантаження моделей…</p>
+<div id="summary8" class="metrics"></div>
+<article class="panel"><div class="line3"><h2>Порівняння за монетами</h2><small>Вибери пару для перегляду її пам’яті</small></div>
+<div class="scroll3 list72" id="coins8"></div></article>
+<article class="panel"><div class="line3"><h2 id="title8">Пам’ять пари</h2><small id="learned8"></small></div>
+<div id="mix8" aria-hidden="true"><div id="fill8"></div></div>
+<div class="line3 weights8"><span id="global8"></span><span id="personal8"></span></div>
+<p id="why8"></p><div class="scroll3" id="compare8"></div>
+<p class="note">Контролер порівнює помилку Браєра обох моделей. Менше значення означає точнішу оцінку ймовірності. Вага для наступного прогнозу залежить від останніх результатів цієї пари.</p>
+</article>
+<article class="panel"><div class="line3"><h2>Останні прогнози пари</h2><label class="toggle"><input id="mistakes8" type="checkbox"> Лише помилки індивідуальної моделі</label></div>
+<p>Ймовірність росту в момент прогнозу · до 100 перевірених записів та нові прогнози в очікуванні. Без зміни ціни означає «без росту».</p>
+<div id="detail8" class="scroll3"></div></article>
+</section>
+<section class="view" id="league">
+<div class="heading"><div><div class="kicker">ЗАГАЛЬНИЙ AI · FUTURES</div><h1>Розвиток AI<span>.</span></h1><p>П’ять загальних моделей оцінюють ріст на ф’ючерсних свічках. Спільний прогноз росту враховує також індивідуальну модель. Вибір моделі для кожного інтервалу відбувається до перевірки результату.</p></div></div>
+<div class="metrics" id="leaders7"></div>
+<div class="line3"><p id="update7" role="status">Завантаження…</p><button class="btn outline" id="download7">Зберегти звіт JSON ↓</button></div>
+<article class="panel" id="profit15">
+ <div class="line3"><div><div class="kicker">ЧИСТИЙ РЕЗУЛЬТАТ · USDT</div><h2>Навчання на угодах</h2></div>
+ <label>Джерело <select id="env15"><option value="Paper">Віртуальні гроші</option><option value="Testnet">Testnet</option><option value="Mainnet">Mainnet</option></select></label></div>
+ <p id="status15" role="status">Завантаження…</p>
+ <div id="body15" hidden>
+  <div class="summary15">
+   <div>Закрито угод<strong id="n15"></strong><small id="wins15"></small></div>
+   <div>Чистий результат<strong id="net15"></strong><small id="roi15"></small></div>
+   <div>Комісії<strong id="fees15"></strong><small id="funding15"></small></div>
+   <div>Плюс зник після витрат<strong id="eaten15"></strong><small>Результат ≤ 0 USDT</small></div>
+  </div>
+  <p id="check15"></p>
+  <div class="line3"><h3>Де виникали збитки</h3><select id="group15" aria-label="Групувати угоди"><option value="pairs">За монетою</option><option value="leverage">За плечем</option><option value="times">За інтервалом і напрямком</option><option value="delay">За моментом входу</option><option value="duration">За моментом виходу</option><option value="exits">За причиною виходу</option></select></div>
+  <div class="scroll3" id="groups15"></div>
+  <details><summary>Останні закриті угоди · до 60 записів</summary>
+   <p>Прогноз до входу та фактична дохідність у % від початкової маржі. Риска означає, що оцінки ще не було.</p>
+   <div class="scroll3" id="recent15"></div></details>
+ </div>
+ <p id="pending15"></p><p id="skips15"></p>
+ <small>Кожне джерело має окрему пам’ять. Вибір тут змінює лише звіт. Фільтр входів можна ввімкнути перед новим тестом або запуском торгівлі. Минулі результати не гарантують прибутку.</small>
+</article>
+<article class="panel"><div class="line3"><h2>Порівняння моделей</h2><select id="interval7"><option value="1">1 хв</option><option value="3">3 хв</option><option value="5">5 хв</option></select></div>
+<p>Менша помилка Браєра означає кращі оцінки ймовірності. Після 60 перевірених свічок і щонайменше 300 прогнозів система може змінити модель за зваженою помилкою. Свіжі результати мають більшу вагу.</p>
+<div id="models7" class="scroll3"></div><p id="replay7"></p></article>
+<article class="panel"><h2>Результати за період</h2><p>Усі інтервали з V12 за датою початку свічки на ПК. Враховано лише перевірені прогнози. Кожен прогноз зараховано один раз.</p><div id="ranges7" class="scroll3"></div></article>
+<article class="panel"><div class="line3"><h2>Найточніші пари</h2><button class="btn outline compact" id="open13">ТОП за досвідом AI ↗</button></div><p>Від 100 перевірених прогнозів на інтервал. Прибуток симуляції дивись у вкладці «Віртуальні гроші».</p><div id="pairs7" class="scroll3"></div></article>
+<article class="panel"><h2>Зміни моделей</h2><div id="changes7" class="scroll3"></div></article>
+</section>
+
+<section class="view" id="paper">
+<div class="heading"><div><div class="kicker">СИМУЛЯЦІЯ · FUTURES / USDT</div><h1>Віртуальні гроші<span>.</span></h1><p>AI використовує прогнози на 1, 3 і 5 хвилин. Усі кошти й угоди віртуальні.</p></div></div>
+<article class="panel">
+<form id="fund6" class="line3"><label>Стартова сума, USDT <input type="number" id="amount6" min="10" max="1000000" step="0.01" value="1000" required></label><label>Плече <select id="leverage10"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option></select></label><label>Інтервал<select id="minutes6"><option value="0" selected>Авто AI</option><option value="1">1 хв</option><option value="3">3 хв</option><option value="5">5 хв</option></select></label><label>Ціль чистого прибутку на угоду, USDT<input id="targetNet6" type="number" value="0" min="0" max="1000000" step="0.01" required></label><label>Максимальний збиток на угоду, USDT<input id="maxLossNet6" type="number" value="0" min="0" max="1000000" step="0.01" required></label><label class="filter15"><input type="checkbox" id="profitPaper" autocomplete="off"> Фільтр AI за чистим результатом · після 30 угод і 5 схожих</label><button class="btn primary">Почати новий тест</button><small id="preview10" aria-live="polite"></small></form>
+<div id="controls6" class="line3" hidden><button class="btn outline" id="pause6">Пауза входів</button><button class="btn outline" id="finish6">Закрити позиції й завершити</button></div>
+<p id="moneyStatus6"></p><small>0 = вимкнено. Ціль після комісій, прослизання та оціненого фінансування замінює звичайний TP; SL AI та вихід за часом залишаються. Ліміт може бути перевищений між перевірками.</small><p id="limits7"></p><p id="status6" role="status">Завантаження…</p>
+<small>При втраті 5% стартового капіталу нові входи зупиняються. Спред до 0,10%. Пари зі збитком на останніх 5–10 угодах за 6 годин пропускаються. Поріг 52% або 56% після збиткової серії · до 3 позицій з ізольованою маржею по 10% стартової суми. Обсяг позиції дорівнює маржі, помноженій на плече. Вихід за TP, SL або після закриття свічки. Фінансування оцінюється за останньою ставкою. Модель ліквідації використовує маркувальну ціну й умовну підтримувальну маржу 0,5%. Між перевірками ціни можливі пропуски. На кожній стороні угоди враховано 0,10% комісії та 0,05% прослизання.</small>
+</article>
+<div id="report6" hidden>
+<div class="metrics"><article><span>Капітал, USDT</span><strong id="equity6">—</strong><small id="initial6"></small></article><article><span>Прибуток / збиток</span><strong id="pnl6">—</strong><small id="change6"></small></article><article><span>Вільні кошти</span><strong id="cash6">—</strong><small id="fees6"></small></article><article><span>Закриті угоди</span><strong id="count6">—</strong><small id="wins6"></small></article></div>
+<article class="panel"><div class="line3"><h2>Капітал після витрат</h2><small id="real6"></small></div><canvas id="curve6" aria-label="Зміна капіталу за останні 300 оновлень"></canvas><div class="line3"><small id="from6"></small><small id="to6"></small></div><small>До 300 останніх оновлень. Відкриті позиції оцінено з урахуванням витрат на закриття.</small></article>
+<article class="panel"><h2>Відкриті позиції</h2><div class="scroll3" id="open6"></div></article>
+<article class="panel"><h2>Останні 100 завершених угод</h2><div class="scroll3" id="closed6"></div></article></div>
+<article class="panel"><h2>Завершені тести</h2><div class="scroll3" id="history6"></div></article>
+</section>
+<section class="view" id="overview">
+<div class="bar72 switch72" role="group" aria-label="Розділи огляду"><button id="summary72" aria-pressed="true">Огляд ринку</button><button id="all72" aria-pressed="false">Усі монети</button></div>
+<div id="summaryPanel72"><div class="heading"><h1>Огляд ринку</h1><select id="pair"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option></select></div>
+ <div class="grid dashboard">
+  <article class="panel market"><div class="panel-head"><div><h2>Історія ринку</h2><p id="marketSub">Закриття за 1 хв · до 180 свічок</p></div><span class="tag" id="sourceTag">Binance</span></div><div class="price" id="latestPrice">—</div><div class="quote-status" id="quoteStatus">Очікування даних</div><div class="live-facts"><span id="quoteVolume">—</span><span id="currentHour">—</span></div><div class="quote-closed" id="closedPrice">—</div><canvas id="marketChart" aria-label="Графік цін"></canvas><div class="chart-foot"><span id="marketFrom">—</span><span id="marketTo">—</span></div></article>
+<article class="panel"><h2>Журнал системи</h2><div id="logs"></div></article></div></div>
+<div id="allPanel72" hidden>
+<div class="heading"><div><div class="kicker">BINANCE / FUTURES</div><h1>Усі монети<span>.</span></h1><p>Пари до USDT · незалежно від ліміту пар для навчання</p></div><span class="tag" id="count72">USDT</span></div>
+<article class="panel">
+<div class="bar72"><input id="search72" type="search" placeholder="Назва або тікер, наприклад Bitcoin чи BTC" aria-label="Пошук монет">
+<select id="sort72" aria-label="Сортувати монети"><option value="volume">Обсяг ↓</option><option value="small">Обсяг ↑</option><option value="growth">Найбільше зростання</option><option value="fall">Найбільше падіння</option><option value="high">Ціна ↓</option><option value="low">Ціна ↑</option><option value="alpha">Назва А–Я</option></select></div>
+<p role="status" id="marketNote72">Завантаження…</p>
+<div id="marketRows72" class="scroll3 list72"></div>
+<div class="bar72 foot72"><button class="btn outline compact" id="prev72">← Назад</button><span id="page72"></span><button class="btn outline compact" id="next72">Далі →</button></div>
+</article></div></section>
+<section class="view" id="signals">
+<div class="heading"><div><div class="kicker">BINANCE FUTURES / USDT</div><h1>Сигнали<span>.</span></h1></div><span id="sync13" role="status"></span></div>
+<div class="bar72 switch72" role="group" aria-label="Джерело сигналів"><button id="top14" aria-pressed="true">★ Сигнали ТОП</button><button id="leaders151" aria-pressed="false">ТОП за досвідом AI</button><button id="regular14" aria-pressed="false">Звичайні сигнали</button></div>
+<article class="panel">
+<div class="line3"><div class="bar72 switch72" id="frames14" role="group" aria-label="Інтервал"><button data-m="0" aria-pressed="true">Усі</button><button data-m="1">1 хв</button><button data-m="3">3 хв</button><button data-m="5">5 хв</button></div>
+<button class="btn primary" id="auto14">Торгувати ботом автоматично</button></div>
+<div class="bar72" id="topFilters">
+ <label for="topFloor">Показувати від, %</label>
+ <select id="topFloor" aria-describedby="floorHelp"></select>
+ <small id="floorHelp">Кнопка «Авто» скопіює поріг у форму. Запущена торгівля збереже свій поріг.</small>
+</div>
+<div class="bar72" id="rankFilters151" hidden><label for="rankFloor151">Поточний прогноз від, %</label><select id="rankFloor151"></select><small>Поточна десятка з «Розвитку AI» · від 100 перевірок на пару й інтервал</small></div>
+<p id="source14"></p><small>Жовта кнопка відкриває основний сайт Binance навіть у Testnet. Перехід не надсилає ордер.</small><p id="autoHint14">Відкриється вибір лімітів та окреме підтвердження запуску. Вхід тільки за новими сигналами.</p>
+<div class="bar72 filters13"><input type="search" id="search13" placeholder="Знайти пару" aria-label="Знайти пару">
+<select id="side13" aria-label="Напрямок"><option value="">Обидва напрямки</option><option>LONG</option><option>SHORT</option></select>
+<label class="toggle" id="strict14" hidden><input id="accurate13" type="checkbox"> Додатково · точність пари від 70% за 100+ перевірок</label></div>
+<div class="bar72 switch72" role="group" aria-label="Стан прогнозів"><button id="now13" aria-pressed="true">Активні</button><button id="past13" aria-pressed="false">Завершені</button></div>
+<div class="scroll3 list72" id="rows13"></div><p id="hint13"></p>
+</article>
+<article class="panel" id="plot14" hidden>
+<div class="line3"><h2 id="asset14"></h2><button class="btn outline compact" id="closePlot14">Сховати графік</button></div>
+<div class="legend14"><b class="up72">B · LONG</b><b class="down72">S · SHORT</b><b>MA 7</b><b>MA 25</b></div>
+<canvas id="candles14" role="img" aria-label="Свічки та напрямки прогнозів AI"></canvas>
+<small id="plotNote14"></small></article>
+</section>
+<section class="view" id="binance">
+<div class="heading"><div><div class="kicker">BINANCE / USDⓈ-M</div><h1>Підключення Binance<span>.</span></h1><p>Керуєш вручну · після перезапуску завжди вимкнено</p></div><span class="pill" id="connection72">Не підключено</span></div>
+<article class="panel keys72">
+<h2>Ключі доступу</h2>
+<p>Для першої перевірки вибери Testnet. Mainnet використовує реальні гроші. Потрібен окремий рахунок без позицій і ордерів, One-way та Single-Asset.</p>
+<div class="bar72 switch72" role="group" aria-label="Мережа"><button id="test72" aria-pressed="true">Testnet</button><button id="main72" aria-pressed="false">Mainnet</button></div>
+<label for="key72">API Key</label><input id="key72" type="password" autocomplete="off" spellcheck="false" maxlength="256">
+<label for="secret72">Secret Key</label><div class="bar72"><input id="secret72" type="password" autocomplete="new-password" spellcheck="false" maxlength="256"><button id="show72" class="btn outline compact" aria-pressed="false">Показати</button></div>
+<p class="note">Ключі HMAC лише для цієї мережі. Дозволь читання і Futures, вимкни Withdraw та обмеж доступ своєю IP-адресою. Програма тримає ключі в оперативній пам’яті до відключення чи завершення процесу.</p>
+<div class="bar72"><button id="validate72" class="btn outline">Перевірити баланс</button><button id="forget11" class="btn outline">Відключити ключі</button></div>
+<p id="validation72" role="status">Перевірка балансу не вмикає торгівлю.</p>
+<button class="btn primary" id="toTrade12">Перейти до «ТОРГУВАТИ»</button></article></section>
+<section class="view" id="trade">
+<div class="heading"><div><div class="kicker">BINANCE FUTURES / USDT</div><h1>ТОРГУВАТИ<span>.</span></h1><p id="tradeMode12" role="status">Перевірка підключення…</p></div><button class="btn outline" id="toApi12">Підключити Binance</button></div>
+<div class="metrics"><article><span>Доступно, USDT</span><strong id="free12">—</strong><small id="stamp12"></small></article><article><span>Баланс, USDT</span><strong id="total12">—</strong><small>Ф’ючерсний рахунок</small></article><article><span>Результат за добу</span><strong id="net12">—</strong><small>USDT · від 00:00 UTC</small></article><article><span>Комісії за добу</span><strong id="fees12">—</strong><small>USDT</small></article></div>
+<div class="grid11"><article class="panel"><h2>Налаштування торгівлі</h2>
+<fieldset id="controls11" class="grid11 trade155">
+<label>Загальний бюджет, USDT<input id="budget11" type="number" value="10" min="0.01" step="0.01"></label>
+<label>Сума на угоду (маржа), USDT<input id="margin11" type="number" value="6" min="0.01" step="0.01"></label>
+<label>Плече<select id="lev11"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option></select></label>
+<label>Одночасні позиції<select id="slots11"><option value="0">0 · пауза</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label>
+<label>Пауза між новими угодами, сек<input id="entryPause11" type="number" value="60" min="5" max="3600" step="1" required></label>
+<label>Ціль чистого прибутку на угоду, USDT<input id="targetNet11" type="number" value="0" min="0" max="1000000" step="0.01" required></label>
+<label>Максимальний збиток на угоду, USDT<input id="maxLossNet11" type="number" value="0" min="0" max="1000000" step="0.01" required></label>
+<label>Ліміт збитку за добу, USDT<input id="loss11" type="number" value="0.50" min="0.01" step="0.01"></label>
+<label>Вихід з угоди<select id="exitMode11"><option value="time">До закриття обраної свічки</option><option value="fixed">За прибутком / збитком</option><option value="trail">Динамічний стоп</option></select></label>
+<div><label for="threshold11">Впевненість AI, % · 52–100</label><input id="threshold11" type="number" value="60" min="52" max="100"><button type="button" class="btn outline compact" id="floorButton151">Вибрати 52%</button></div>
+<label>Інтервал торгівлі<select id="minutes11"><option value="0" selected>Авто AI · 1/3/5 хв</option><option value="1">1 хв</option><option value="3">3 хв</option><option value="5">5 хв</option></select></label>
+<div class="full155 auto155"><strong id="intervalTitle1561">Авто AI обирає 1, 3 або 5 хв</strong><small id="intervalInfo1561">За впевненістю прогнозу, перевіреною точністю та історичним чистим результатом.</small></div>
+<p class="full155 hint155">Суми прибутку та збитку — на одну угоду після оцінки комісій. 0 = вимкнено. SL AI може закрити позицію раніше; фактичний результат може відрізнятися.</p>
+<details class="full155 advanced155" id="advanced155"><summary>Додаткові налаштування</summary><div class="grid11">
+<label>Сигнали<select id="source11"><option value="regular">Звичайні</option><option value="top">ТОП · усі пари</option><option value="leaders">ТОП за досвідом AI</option></select></label>
+<label>Пара · порожньо для всіх<input id="symbol11" type="text" maxlength="34" placeholder="Наприклад BTCUSDT" autocomplete="off"></label>
+<label>Напрямок<select id="direction11"><option value="">LONG і SHORT</option><option>LONG</option><option>SHORT</option></select></label>
+<label id="limit14" hidden><input type="checkbox" id="strict11"> Додатково · точність пари від 70% за 100+ перевірок</label>
+<label id="gainLabel156">Плюс · рух ціни, %<input id="gain11" type="number" value="1" min="0.01" max="50" step="0.01"></label>
+<label id="dropLabel156">Мінус · рух ціни, %<input id="drop11" type="number" value="1" min="0.01" max="50" step="0.01"></label>
+<label id="trailLabel156">Відступ динамічного стопа, %<input id="trail11" type="number" value="0.5" min="0.01" max="50" step="0.01"></label>
+<label class="filter15"><input type="checkbox" id="profitLive" autocomplete="off"> Фільтр AI за чистим результатом · пропускати прогноз ≤ 0% після 30 угод у цій мережі та 5 зі збігом пари, інтервалу й напрямку</label>
+<p class="full155 hint155">Відсотки — рух ціни. У режимі за сумою USDT немає відсоткових обмежень; аварійний стоп AI може бути ближчим. У динамічному режимі відступ задається у %. Динамічний стоп і час потребують запущеної програми.</p>
+</div></details>
+</fieldset>
+<p id="preview11"></p>
+<div class="line3"><button id="inspect151" type="button" class="btn outline compact">Перевірити сигнали без ордерів</button></div>
+<p id="summary151" role="status"></p><div id="preview151" class="scroll3"></div></article>
+<article class="panel"><h2>Автоторгівля за сигналами AI</h2>
+<p id="check12" role="status"></p><button class="btn outline" id="reauthorize154" disabled>Оновити баланс і дозвіл на запуск</button><p>Кошти залишаються на Binance. Бюджет обмежує сумарну маржу. Після старту AI відстежує нові сигнали за обраними параметрами. Вихід залежить від вибраного режиму. Для локального таймера й динамічного виходу програма має працювати.</p>
+<p id="action12" role="alert"></p>
+<p class="note">Ліміт зупиняє нові входи. Збиток може перевищити його. Після входу до підтвердження SL і TP позиція може бути без захисту. Якщо захист не підтверджено, AI спробує закрити звірений обсяг через reduceOnly і зупиниться. Вихід не гарантований. Вимкнення блокує нові входи. Аварійна обробка вже надісланого входу може завершитися після вимкнення. Інші відкриті позиції й ордери залишаються на біржі. Закриття вкладки не вимикає AI.</p>
+<div class="bar72"><button class="btn primary" id="arm11" disabled>Увімкнути</button><button class="btn outline" id="off11">Вимкнути</button></div>
+<div id="phase152" role="status" hidden></div><p id="liveStatus11" role="status"></p><div class="auto155"><strong>Binance API / WebSocket</strong><small id="api156">Очікування даних…</small><small id="streams156"></small><small id="clock1561"></small><small id="orders1564"></small></div><div class="auto155"><strong id="entryTimer1564">Наступний вхід · очікування</strong><small id="entryReason1564"></small><div class="bar72 slots1563"><label>Пауза, сек <input id="livePause1564" type="number" min="5" max="3600" step="1" value="60"></label><button class="btn outline compact" id="applyPause1564" disabled>Застосувати</button></div><small>Пауза лише між новими входами. За високого навантаження збільшується автоматично. Закриття та захист не отримують додаткової затримки.</small></div><h3>Перевірка сигналів</h3><p id="scan14"></p><small id="reason14"></small></article></div>
+<article class="panel"><div class="line3"><h2>Рішення AI за сигналами</h2><span class="tag" id="count151">0</span></div>
+<p>Остання перевірка кожного прогнозу в межах вибраних пар на всіх трьох інтервалах. Зберігається до 300 сигналів поточного сеансу.</p>
+<div class="scroll3" id="log151"></div></article>
+<article class="panel"><div class="line3"><h2>Відкриті позиції</h2><button class="btn outline compact" id="refresh11">Оновити</button></div>
+<div class="bar72 slots1563"><label>Ліміт одночасних позицій <select id="liveSlots1563"><option value="0">0 · пауза</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label><button class="btn outline compact" id="applySlots1563" disabled>Застосувати</button><span id="slotsStatus1563"></span></div><small>0 — без нових входів. Зменшення ліміту не закриває відкриті позиції. Кнопка «Закрити» — ринковий вихід лише власної підтвердженої позиції цього сеансу.</small><p id="balance11"></p><div id="positions11" class="scroll3"></div><small>Підсумок рахунку від 00:00 UTC включає відкритий результат, фінансування та комісії в USDT. Колір — за оціненим чистим PnL (якщо ставка невідома, за валовим PnL). Оцінка не включає фінансування та прослизання. За вимкненої торгівлі оновлюй вручну.</small></article>
+<article class="panel"><h2>Історія фінансових операцій Binance</h2><p id="closedNet12"></p><div class="scroll3" id="income12"></div><small>За поточну добу UTC, весь підключений рахунок. Окремі записи PnL, комісій і фінансування, не згруповані угоди.</small></article><article class="panel"><h2>Події сеансу</h2><div class="scroll3" id="events11"></div></article></section>
+
+<section class="view" id="chat"><div class="heading"><div><div class="kicker">RESEARCH ASSISTANT</div><h1>Чат з Brain<span>.</span></h1><p>Локальна пам’ять, дані програми та пояснення. Не вводь паролі чи API-ключі.</p></div><label class="toggle"><input id="speak" type="checkbox"> Озвучувати відповіді</label></div><article class="panel"><div class="bar72">
+<select id="session9" aria-label="Історія розмов"></select><button class="btn outline compact" id="new9">+ Нова розмова</button>
+<select id="model9" aria-label="Мовна модель"><option value="">Локальна база знань</option></select><button class="btn outline compact" id="detect9">Знайти Ollama</button></div>
+<p id="modelInfo9">Для вільних запитань можна вибрати локальну модель Ollama. До неї передаються питання, контекст розмови та знайдені записи. Пошук працює без моделі.</p>
+<details><summary>Нотатки й виправлення</summary><p>Спільні для всіх розмов. Враховуються у відповідях, не змінюють торгові моделі.</p><textarea id="note9" maxlength="1800" placeholder="Наприклад, як я оцінюю ризик…"></textarea><button class="btn outline compact" id="saveNote9">Зберегти нотатку</button><div id="notes9"></div></details></article>
+<article class="panel chat-panel"><div id="messages"><div class="message assistant"><div class="avatar">AI</div><div><b>Crypto AI Brain</b><p>Привіт! Запитай мене про результати навчання, угоди або прогнози.</p></div></div></div><div class="suggestions"><button data-question="Що показує прогноз BTC?">Сигнал BTC</button><button data-question="Які результати угод та баланс гаманців?">Мої угоди</button><button data-question="Що ти вже вивчив? Результати навчання">Результати навчання</button><button data-question="Скільки прогнозів за годину?">Прогнози за годину</button></div><form id="chatForm"><button type="button" class="btn outline" id="mic" title="Розпізнавання мовлення браузером">🎙</button><input id="chatInput" autocomplete="off" maxlength="1500" placeholder="Напиши або скажи запитання…"><button class="btn primary" type="submit">Надіслати →</button></form><small>Голосові функції залежать від браузера; розпізнавання може використовувати його зовнішній сервіс.</small></article></section>
+<section class="view" id="settings"><div class="heading"><h1>Налаштування</h1></div>
+<article class="panel" id="alertSettings">
+<h2>Сповіщення про сигнали ТОП</h2>
+<p>Нові LONG і SHORT від <b id="alertFloor">60%</b> для всіх пар на 1, 3 і 5 хв. Поріг вибирається у «Сигнали → Сигнали ТОП». Інші фільтри таблиці змінюють лише перегляд.</p>
+<label class="toggle"><input type="checkbox" id="popupEnabled" checked> Показувати в програмі</label>
+<label class="toggle"><input type="checkbox" id="desktopEnabled"> Сповіщати на робочому столі, коли вкладка у фоні</label>
+<small id="alertStatus" role="status"></small>
+<p>Залиш вкладку відкритою. Сповіщення не надсилає ордер.</p>
+</article>
+<article class="panel"><div class="line3"><h2>Пункти меню</h2><button class="btn outline compact" id="restore14">Показати всі</button></div>
+<p>Зміни зберігаються у цьому браузері. Приховування вкладки не зупиняє навчання або торгівлю. «Налаштування» завжди видно в меню. Їх також можна відкрити через ⚙ угорі.</p>
+<div id="nav14"></div></article><article class="panel"><h2>Локальне навчання</h2><p>Binance · 1, 3 і 5 хв. Після закриття свічки система перевіряє попередній прогноз і тестує нові ваги. Зберігає їх, якщо помилка на валідації зменшилась.</p><label class="toggle"><input id="internet" type="checkbox"> Доступ до інтернету</label><p>Пауза навчання залишає оновлення котирувань увімкненим. Для зупинки всіх запитів програми вимкни доступ до інтернету.</p></article></section>
+<footer>CRYPTO AI BRAIN <span>·</span> Дослідницька версія 0.15.6.4 <span>·</span> Не фінансова порада</footer>
+</main></div><script src="/ui.js"></script></body></html>
